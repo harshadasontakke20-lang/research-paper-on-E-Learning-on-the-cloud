@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Main Disciplines</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    display: flex;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 200px;
+    background: #eee;
+    padding: 10px;
+}
+
+.slide-thumb {
+    background: white;
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    text-align: center;
+}
+
+/* Main Content */
+.main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.slide {
+    width: 400px;
+    border: 1px solid #ccc;
+    padding: 20px;
+    background: white;
+}
+
+.title {
+    text-align: center;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+/* Discipline blocks */
+.block {
+    padding: 15px;
+    margin: 10px 0;
+    text-align: center;
+    color: white;
+    font-weight: bold;
+}
+
+.cg { background: #87c9c9; }
+.gp { background: #555; }
+.anim { background: #00a8a8; }
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <div class="slide-thumb" onclick="changeSlide('Main Disciplines')">Slide 1</div>
+    <div class="slide-thumb" onclick="changeSlide('Computer Graphics')">Slide 2</div>
+</div>
+
+<div class="main">
+    <div class="slide">
+        <div class="title" id="slideTitle">Main Disciplines</div>
+
+        <div class="block cg">Computer Graphics</div>
+        <div class="block gp">Game Programming</div>
+        <div class="block anim">Animation</div>
+    </div>
+</div>
+
+<script>
+function changeSlide(title) {
+    document.getElementById("slideTitle").innerText = title;
+}
+</script>
+
+</body>
+</html>

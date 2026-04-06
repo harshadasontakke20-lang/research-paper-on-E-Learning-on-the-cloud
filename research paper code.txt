@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cloud Computing e-Learning</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+}
+
+.container {
+    width: 800px;
+    margin: 30px auto;
+    border: 2px solid #ccc;
+    background: #fff;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: green;
+}
+
+.nav {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+    color: #0077aa;
+    font-weight: bold;
+}
+
+.search-box {
+    margin-bottom: 15px;
+}
+
+input[type="text"] {
+    padding: 5px;
+    width: 200px;
+}
+
+button {
+    padding: 5px 10px;
+}
+
+ul {
+    list-style-type: none;
+}
+
+li {
+    margin: 5px 0;
+    cursor: pointer;
+}
+
+.sublist {
+    margin-left: 20px;
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Cloud Computing e-Learning</h1>
+
+    <div class="nav">
+        <div>Web-Based CMS</div>
+        <div>PLE</div>
+        <div>Smart Agents</div>
+    </div>
+
+    <div class="search-box">
+        <label>Course Search: </label>
+        <input type="text" id="searchInput">
+        <button onclick="searchCourse()">Search</button>
+    </div>
+
+    <h3>Courses</h3>
+
+    <ul>
+        <li onclick="toggle(this)">📁 Web Programming</li>
+        <li onclick="toggle(this)">📁 AJAX</li>
+
+        <li onclick="toggle(this)">📁 Computer Graphics
+            <ul class="sublist">
+                <li>Introduction to Computer Graphics</li>
+                <li>OpenGL Overview</li>
+                <li>Rendering Pipeline</li>
+                <li>Transformations</li>
+                <li>Lighting</li>
+                <li>Ray Tracing</li>
+                <li>Shadows</li>
+                <li>Shaders</li>
+            </ul>
+        </li>
+    </ul>
+</div>
+
+<script>
+function toggle(element) {
+    let sub = element.querySelector(".sublist");
+    if (sub) {
+        sub.style.display = sub.style.display === "block" ? "none" : "block";
+    }
+}
+
+function searchCourse() {
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let items = document.querySelectorAll("li");
+
+    items.forEach(item => {
+        if (item.textContent.toLowerCase().includes(input)) {
+            item.style.display = "block";
+        } else {
+            item.style.display = "none";
+        }
+    });
+}
+</script>
+
+</body>
+</html>
